@@ -24,7 +24,7 @@ Copy `.env.example` to `.env` only for local server-side configuration. Never co
    - `SUPABASE_PUBLISHABLE_KEY`
    - `SUPABASE_SECRET_KEY` (server functions only; never add this to frontend settings or client code)
    - `SUPABASE_JWKS_URL`
-5. Deploy the repository to Vercel. `vercel.json` publishes only `public/`; the source workbook and generated product files stay outside the deployed static directory. Vercel builds the functions in `/api` separately.
+5. Deploy the repository to Vercel. `vercel.json` explicitly builds `/api/*.js` as Node functions and `public/**/*` as static files, then routes browser paths to the static output. The source workbook and generated product files are excluded from the deployment.
 6. Create the first trusted portal user through Supabase Auth, then promote that account to admin with the bootstrap SQL statement at the bottom of the migration. Promote additional staff accounts to `internal` with the same guarded SQL pattern. Admins add customer profiles. Customers register with the matching email address to link the profile.
 7. Generate `import-products.json` and `preview-products.json` from the workbook using `python build_data.py`. While signed in as an admin on the deployed portal, open **Admin settings → Import workbook JSON** and select `import-products.json` from your device. Generated files and the source workbook are ignored by Git and excluded from Vercel's static output.
 8. To enable customer quote totals, prepare a private JSON price list such as `[{"itemCode":"Z1000001","customerPrice":123.45}]`, where each price is in the configured base currency and unit. Use **Admin settings → Import customer prices** to upload it. This import only updates selling prices; it does not change internal workbook costs.
