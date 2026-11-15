@@ -1,3 +1,12 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+import-products.json
+preview-products.json
+customer-prices.json
+PG Bison Export Data.xlsx
 # Logs
 logs
 *.log
