@@ -40,6 +40,13 @@ The Vercel functions use `@supabase/server` to verify bearer tokens using the Su
 - Quote files upload to a private Storage bucket with quote membership policies. The UI accepts PDF, common image, Word, and Excel files up to 20 MB each.
 - Quotes remain estimates and require staff review before issue. Product stock is not connected; D365 OData remains a later phase.
 
+## Account recovery and signup troubleshooting
+
+- Use **Forgot password?** on the sign-in screen and enter the account email. The recovery link returns to the portal and lets the user choose a new password; it does not change their role.
+- If the reset email does not arrive, a project owner can open **Supabase Dashboard → Authentication → Users**, locate the account, and send a password recovery email. Do not change the user's role to recover access.
+- If the sign-in screen reports that it cannot reach the authentication service, check the Vercel Production environment has the correct `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, redeploy after changing environment variables, and check that the deployed portal URL is in Supabase Auth's allowed redirect URLs. `Failed to fetch` is a browser network/CORS failure; it is different from an invalid password response.
+- New registrations require a reachable Supabase project and the schema migration (including its `on_auth_user_created_portal` trigger). Customer accounts also need an existing customer profile with the same email to become active. Admin accounts should be created by a trusted project owner and promoted using the migration's guarded bootstrap SQL.
+
 ## Main folders
 
 - `public/` — deployed frontend only.
