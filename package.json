@@ -2,14 +2,13 @@
   "name": "pg-bison-export-portal",
   "version": "0.1.0",
   "private": true,
-  "description": "Vercel export product and quotation portal",
-  "engines": {
-    "node": ">=22"
-  },
+  "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "vite --host 127.0.0.1"
   },
   "dependencies": {
-    "@supabase/server": "^1.9.2"
+    "@supabase/supabase-js": "^2.0.0",
+    "vite": "^6.0.0",
+    "xlsx": "^0.18.5"
   }
 }
